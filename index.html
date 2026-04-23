@@ -3,68 +3,200 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Manifiesto web</title>
+<meta name="theme-color" content="#ffffff">
+<title>manifiesto web — meowrhino studio</title>
+<meta name="description" content="cómo hacemos las webs, dónde las hosteamos, y por qué elegimos lo que elegimos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --fg: #111;
-    --bg: #fafafa;
-    --muted: #666;
-    --accent: #0a5;
-    --border: #ddd;
+    --fg: #000;
+    --bg: #fff;
+    --muted: #999;
+    --soft: #555;
+    --line: #e5e5e5;
+    --soft-bg: #f7f7f7;
   }
-  * { box-sizing: border-box; }
-  body {
-    font-family: system-ui, -apple-system, sans-serif;
-    max-width: 740px;
-    margin: 0 auto;
-    padding: 2rem 1.25rem 4rem;
-    color: var(--fg);
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Inknut Antiqua", serif;
+    font-weight: 400;
+    line-height: 1.55;
     background: var(--bg);
-    line-height: 1.6;
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
   }
-  h1 { font-size: 2rem; margin: 0 0 .5rem; }
-  h2 { margin-top: 2.5rem; border-bottom: 1px solid var(--border); padding-bottom: .3rem; }
-  h3 { margin-top: 1.5rem; margin-bottom: .3rem; }
-  .lede { color: var(--muted); font-size: 1.05rem; margin-bottom: 2rem; }
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
-  th, td { border: 1px solid var(--border); padding: .5rem; text-align: left; vertical-align: top; }
-  th { background: #f0f0f0; }
+  body {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 10dvh 6dvw 12dvh;
+    font-size: clamp(0.82rem, 1dvw, 0.95rem);
+  }
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  a:hover { color: var(--soft); }
+  h1 {
+    font-size: clamp(1.4rem, 2.4dvw, 1.9rem);
+    font-weight: 500;
+    margin: 0 0 .4rem;
+    letter-spacing: 0.01em;
+  }
+  h2 {
+    font-size: clamp(1.05rem, 1.5dvw, 1.3rem);
+    font-weight: 500;
+    margin: 4.5rem 0 1.2rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--fg);
+    letter-spacing: 0.01em;
+  }
+  h3 {
+    font-size: clamp(0.92rem, 1.15dvw, 1.05rem);
+    font-weight: 500;
+    margin: 2.2rem 0 .6rem;
+    color: var(--soft);
+  }
+  p { margin: .9rem 0; }
+  .lede {
+    color: var(--soft);
+    font-style: italic;
+    font-weight: 300;
+    margin: 0 0 3rem;
+    font-size: clamp(0.88rem, 1.1dvw, 1rem);
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1.5rem 0 2rem;
+    font-size: clamp(0.72rem, 0.85dvw, 0.85rem);
+  }
+  th, td {
+    border-bottom: 1px solid var(--line);
+    padding: .7rem .5rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    font-weight: 500;
+    border-bottom: 1px solid var(--fg);
+    color: var(--soft);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: .75em;
+  }
   details {
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: .6rem .9rem;
-    margin: .5rem 0;
-    background: #fff;
+    border-bottom: 1px solid var(--line);
+    padding: 1rem 0;
+    margin: 0;
+    background: none;
   }
-  summary { cursor: pointer; font-weight: 600; }
-  summary:hover { color: var(--accent); }
-  details[open] summary { margin-bottom: .5rem; }
-  code { background: #eee; padding: .15rem .35rem; border-radius: 3px; font-size: .9em; }
-  footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; }
-  ul.tight { margin: .3rem 0; padding-left: 1.3rem; }
-  ul.tight li { margin: .2rem 0; }
+  summary {
+    cursor: pointer;
+    font-weight: 500;
+    list-style: none;
+    position: relative;
+    padding-right: 2rem;
+    font-size: clamp(0.82rem, 1dvw, 0.95rem);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    position: absolute;
+    right: 0;
+    top: -.1em;
+    color: var(--muted);
+    font-size: 1.3em;
+    line-height: 1;
+    font-weight: 300;
+    transition: transform .2s ease, color .2s ease;
+  }
+  details[open] summary::after { content: "−"; color: var(--fg); }
+  summary:hover { color: var(--soft); }
+  summary:hover::after { color: var(--fg); }
+  details[open] summary { margin-bottom: 1rem; }
+  details p, details ul, details ol { font-size: clamp(0.78rem, 0.95dvw, 0.9rem); }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    background: var(--soft-bg);
+    padding: .1rem .35rem;
+    font-size: .88em;
+  }
+  strong { font-weight: 600; }
+  em { font-style: italic; color: var(--soft); }
+  footer {
+    margin-top: 6rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: clamp(0.68rem, 0.8dvw, 0.78rem);
+    font-style: italic;
+  }
+  ul.tight { margin: .4rem 0; padding-left: 1.3rem; }
+  ul.tight li { margin: .35rem 0; }
   .tag {
     display: inline-block;
-    padding: .1rem .5rem;
-    border-radius: 3px;
-    font-size: .75rem;
-    font-weight: 600;
-    margin-right: .4rem;
+    padding: .05rem .45rem;
+    font-size: .65em;
+    font-weight: 400;
+    margin-right: .35rem;
+    border: 1px solid;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    vertical-align: middle;
   }
-  .tag-eu { background: #e8f5e9; color: #1b5e20; }
-  .tag-us { background: #fff3e0; color: #8a4a00; }
-  .tag-foss { background: #e3f2fd; color: #0d47a1; }
+  .tag-eu { color: #1b5e20; border-color: #1b5e20; }
+  .tag-us { color: #8a4a00; border-color: #8a4a00; }
+  .tag-foss { color: #0d47a1; border-color: #0d47a1; }
   nav.toc {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 1rem 1.2rem;
-    margin: 1.5rem 0 2rem;
-    font-size: .95rem;
+    border-top: 1px solid var(--fg);
+    border-bottom: 1px solid var(--fg);
+    padding: 1.4rem 0;
+    margin: 2.5rem 0 3.5rem;
+    font-size: clamp(0.8rem, 0.95dvw, 0.92rem);
   }
-  nav.toc ol { margin: .3rem 0; padding-left: 1.3rem; }
-  nav.toc a { color: var(--fg); text-decoration: none; }
-  nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+  nav.toc strong {
+    display: block;
+    margin-bottom: .8rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    font-size: 0.7em;
+    letter-spacing: 0.15em;
+    font-weight: 500;
+  }
+  nav.toc ol {
+    margin: 0;
+    padding-left: 1.5rem;
+    counter-reset: toc;
+    list-style: none;
+  }
+  nav.toc li {
+    margin: .3rem 0;
+    counter-increment: toc;
+    position: relative;
+  }
+  nav.toc li::before {
+    content: counter(toc, decimal-leading-zero) ".";
+    position: absolute;
+    left: -1.6rem;
+    color: var(--muted);
+    font-size: .85em;
+  }
+  nav.toc a { text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  section { margin-bottom: 1rem; }
+  @media (max-width: 640px) {
+    body { padding: 6dvh 5dvw 10dvh; }
+    h2 { margin-top: 3rem; }
+    table { font-size: 0.72rem; }
+    th, td { padding: .5rem .35rem; }
+    nav.toc { margin: 2rem 0 2.5rem; }
+  }
 </style>
 </head>
 <body>
