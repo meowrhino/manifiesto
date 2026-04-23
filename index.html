@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manifiesto web</title>
+<style>
+  :root {
+    --fg: #111;
+    --bg: #fafafa;
+    --muted: #666;
+    --accent: #0a5;
+    --border: #ddd;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+    color: var(--fg);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+  h1 { font-size: 2rem; margin: 0 0 .5rem; }
+  h2 { margin-top: 2.5rem; border-bottom: 1px solid var(--border); padding-bottom: .3rem; }
+  h3 { margin-top: 1.5rem; margin-bottom: .3rem; }
+  .lede { color: var(--muted); font-size: 1.05rem; margin-bottom: 2rem; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem; text-align: left; vertical-align: top; }
+  th { background: #f0f0f0; }
+  details {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: .6rem .9rem;
+    margin: .5rem 0;
+    background: #fff;
+  }
+  summary { cursor: pointer; font-weight: 600; }
+  summary:hover { color: var(--accent); }
+  details[open] summary { margin-bottom: .5rem; }
+  code { background: #eee; padding: .15rem .35rem; border-radius: 3px; font-size: .9em; }
+  footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; }
+  ul.tight { margin: .3rem 0; padding-left: 1.3rem; }
+  ul.tight li { margin: .2rem 0; }
+  .tag {
+    display: inline-block;
+    padding: .1rem .5rem;
+    border-radius: 3px;
+    font-size: .75rem;
+    font-weight: 600;
+    margin-right: .4rem;
+  }
+  .tag-eu { background: #e8f5e9; color: #1b5e20; }
+  .tag-us { background: #fff3e0; color: #8a4a00; }
+  .tag-foss { background: #e3f2fd; color: #0d47a1; }
+  nav.toc {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1rem 1.2rem;
+    margin: 1.5rem 0 2rem;
+    font-size: .95rem;
+  }
+  nav.toc ol { margin: .3rem 0; padding-left: 1.3rem; }
+  nav.toc a { color: var(--fg); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Manifiesto web</h1>
+<p class="lede">Cómo hacemos las webs, dónde las hosteamos, y por qué elegimos lo que elegimos.</p>
+
+<nav class="toc">
+  <strong>Índice</strong>
+  <ol>
+    <li><a href="#que-hacemos">Qué hacemos</a></li>
+    <li><a href="#tiers">Los tres tiers de proyecto</a></li>
+    <li><a href="#hosting">Dónde hosteamos cada tier</a></li>
+    <li><a href="#etica">Comparativa ética de plataformas</a></li>
+    <li><a href="#cliente">Modelo de trabajo con el cliente</a></li>
+    <li><a href="#analytics">Analytics y métricas</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ol>
+</nav>
+
+<section id="que-hacemos">
+<h2>Qué hacemos</h2>
+<p>Webs <strong>JAMstack vanilla</strong>: HTML, CSS y JavaScript sin frameworks, con un archivo <code>data.json</code> que el cliente edita desde VSCode. Cuando hace commit y push, la web se actualiza sola.</p>
+<p>No hay panel de administración, no hay base de datos que caerse, no hay framework que rompa con el próximo upgrade. El código es portable: si dentro de diez años el proveedor de hosting cierra o cambia su modelo, la web se puede levantar en cualquier otro sitio que sirva archivos estáticos.</p>
+<p>Esta decisión no es técnica, es ética y práctica: queremos que el cliente tenga su web sin depender de una plataforma que podamos perder.</p>
+</section>
+
+<section id="tiers">
+<h2>Los tres tiers de proyecto</h2>
+
+<h3>1. Estático puro</h3>
+<p>Portfolios, catálogos sin carrito, landings, proyectos informativos. Solo lee <code>data.json</code>, no necesita formulario ni backend.</p>
+<p><em>Ejemplos:</em> <code>noan</code>, <code>blurberri</code>.</p>
+
+<h3>2. Web con extras</h3>
+<p>Formulario de contacto, juego en el cliente, calculadora, algo interactivo que necesite un servicio externo o una función serverless pequeña. Sigue siendo esencialmente estática.</p>
+<p><em>Ejemplos:</em> <code>viciostorpesV2</code> (formulario con adjuntos).</p>
+
+<h3>3. Ecommerce</h3>
+<p>Carrito, pagos con Stripe, stock, historial de pedidos. Necesita backend real y base de datos.</p>
+<p><em>Ejemplos:</em> <code>anakatana</code>, <code>semillaEcommerce</code> (plantilla base).</p>
+</section>
+
+<section id="hosting">
+<h2>Dónde hosteamos cada tier</h2>
+
+<table>
+<tr><th>Tier</th><th>Hosting</th><th>Por qué</th></tr>
+<tr>
+  <td>Estático puro</td>
+  <td><strong>Codeberg Pages</strong></td>
+  <td>Asociación sin ánimo de lucro (UE), software libre, sin tracking ni anuncios. Lo más ético viable.</td>
+</tr>
+<tr>
+  <td>Web con extras</td>
+  <td><strong>Cloudflare Pages</strong></td>
+  <td>Bandwidth ilimitado gratis, Workers para forms/APIs simples, mismo panel que el tier 3.</td>
+</tr>
+<tr>
+  <td>Ecommerce</td>
+  <td><strong>Cloudflare Pages + Functions + D1</strong></td>
+  <td>Web, backend y base de datos en un solo proveedor. Sin cold starts. 100k peticiones/día gratis. D1 (SQLite serverless) 5&nbsp;GB gratis.</td>
+</tr>
+</table>
+
+<p><strong>Por qué no todo en Codeberg:</strong> no tiene serverless functions ni base de datos gestionada. Para el tier 2 y 3 haría falta autohospedar un backend aparte, lo cual rompe el modelo de entrega.</p>
+<p><strong>Por qué no Netlify o Vercel:</strong> los dos son corporativos US igual que Cloudflare pero sin las ventajas prácticas (Cloudflare da bandwidth ilimitado, D1 gratis, modelo B2B que no exprime al free tier). Ver comparativa abajo.</p>
+</section>
+
+<section id="etica">
+<h2>Comparativa ética de plataformas</h2>
+
+<table>
+<tr><th>Plataforma</th><th>Gobernanza</th><th>Jurisdicción</th><th>Modelo de negocio</th></tr>
+<tr>
+  <td><span class="tag tag-eu">UE</span><span class="tag tag-foss">FOSS</span><strong>Codeberg</strong></td>
+  <td>Asociación sin ánimo de lucro, miembros votan en asamblea</td>
+  <td>Alemania · GDPR nativo</td>
+  <td>Cuotas de miembros + donaciones</td>
+</tr>
+<tr>
+  <td><span class="tag tag-us">US</span><span class="tag tag-foss">FOSS</span><strong>GitLab</strong></td>
+  <td>Empresa pública (NASDAQ: GTLB)</td>
+  <td>Estados Unidos · sede en SF</td>
+  <td>Open core: CE libre self-hostable, SaaS freemium, enterprise paga</td>
+</tr>
+<tr>
+  <td><span class="tag tag-us">US</span><strong>Cloudflare</strong></td>
+  <td>Empresa pública (NYSE: NET)</td>
+  <td>Estados Unidos · CLOUD Act</td>
+  <td>B2B: vende infraestructura a empresas; el free tier no es su ingreso</td>
+</tr>
+<tr>
+  <td><span class="tag tag-us">US</span>Netlify</td>
+  <td>Privada (EQT mayoritario desde 2024)</td>
+  <td>Estados Unidos</td>
+  <td>Freemium SaaS · recortaron free tras entrar EQT</td>
+</tr>
+<tr>
+  <td><span class="tag tag-us">US</span>Vercel</td>
+  <td>Privada (VC)</td>
+  <td>Estados Unidos</td>
+  <td>Freemium SaaS + lock-in vía Next.js · facturas-sorpresa documentadas</td>
+</tr>
+<tr>
+  <td><span class="tag tag-us">US</span>GitHub Pages</td>
+  <td>Microsoft</td>
+  <td>Estados Unidos</td>
+  <td>Gancho para el ecosistema GitHub/Microsoft</td>
+</tr>
+</table>
+
+<p>Ninguna es neutra. La pregunta no es "cuál es ética" sino "qué compromisos asumimos por cada tier de proyecto". Codeberg es el estándar ético; Cloudflare es el compromiso pragmático consciente cuando hacen falta backend y base de datos gratuitas.</p>
+</section>
+
+<section id="cliente">
+<h2>Modelo de trabajo con el cliente</h2>
+
+<h3>Tier estándar (el que queremos que elijan)</h3>
+<ul class="tight">
+  <li>Desarrollamos la web en nuestro repo.</li>
+  <li>Al entregar, se transfiere el repo a la cuenta del cliente (GitHub tiene botón de transferencia; Codeberg también; el cliente conecta el repo a Cloudflare Pages si aplica).</li>
+  <li>El cliente mantiene su web editando <code>data.json</code> en VSCode y haciendo commit + push.</li>
+  <li>Si necesita revisión puntual, nos pasa su copia, la actualizamos y le devolvemos los cambios.</li>
+</ul>
+<p>Motivo: capacitamos al cliente de verdad, su web es suya, no depende de nosotros.</p>
+
+<h3>Tier premium (opcional, precio alto a propósito)</h3>
+<ul class="tight">
+  <li>Hosteamos y mantenemos la web en nuestras cuentas.</li>
+  <li>Pensado para clientes que no quieren tocar código ni git.</li>
+  <li>Precio alto para que el self-service siga siendo la opción atractiva económicamente.</li>
+</ul>
+</section>
+
+<section id="analytics">
+<h2>Analytics y métricas</h2>
+
+<p>Por defecto: <strong>Cloudflare Web Analytics</strong>. Gratis, sin cookies, sin datos personales, sin banner legal que molestar al visitante. Da páginas vistas, referrers, países, navegadores. Cubre el 90% de las preguntas que un cliente hace ("¿cuánta gente entra?", "¿de dónde vienen?").</p>
+
+<p>Cuando el cliente pide algo más — mapas de calor, grabaciones de sesión, funnels — el default sube un escalón:</p>
+
+<table>
+<tr><th>Necesidad</th><th>Herramienta</th><th>Notas</th></tr>
+<tr>
+  <td>Tráfico básico sin cookies</td>
+  <td><strong>Cloudflare Web Analytics</strong></td>
+  <td>Gratis. Default para cualquier proyecto.</td>
+</tr>
+<tr>
+  <td>Heatmaps, grabaciones, funnels, feature flags</td>
+  <td><strong>PostHog</strong></td>
+  <td>Free tier generoso. Self-hostable si el cliente lo pide o el volumen crece.</td>
+</tr>
+<tr>
+  <td>Tráfico con más detalle sin irse a PostHog</td>
+  <td><strong>Plausible</strong> o <strong>Umami</strong></td>
+  <td>Plausible de pago (~9€/mes) o self-host. Umami self-host gratis.</td>
+</tr>
+</table>
+
+<p><strong>Descartado explícitamente: Microsoft Clarity.</strong> Es gratis y potente pero es Microsoft registrando la sesión completa del visitante. Rompe el compromiso de no trackear más de lo necesario.</p>
+
+<p>El principio: empezar por lo menos invasivo que responda la pregunta del cliente. Si con Cloudflare Analytics basta, no hay razón para meter un tracker más. Escalar solo cuando haga falta y explicando al cliente qué implica.</p>
+</section>
+
+<section id="faq">
+<h2>FAQ</h2>
+
+<details>
+<summary>¿Cuánto tráfico aguanta el plan gratis de cada hosting?</summary>
+<p><strong>Codeberg Pages</strong>: sin límite documentado de ancho de banda (fair use).<br>
+<strong>Cloudflare Pages</strong>: bandwidth ilimitado (fair use), 500 builds/mes, 100k peticiones/día a Functions.<br>
+<strong>GitHub Pages</strong>: 100 GB/mes (soft).<br>
+<strong>Netlify / Vercel</strong>: 100 GB/mes cada uno.<br>
+Para ~150 webs con tráfico modesto estamos muy lejos de cualquier tope en todos los casos.</p>
+</details>
+
+<details>
+<summary>¿Y si una web estática necesita backend después?</summary>
+<p>Si estaba en Codeberg, se migra a Cloudflare Pages (Codeberg no tiene functions nativas). La web no cambia: los mismos archivos, más una carpeta <code>functions/</code> con el backend. El código es portable por diseño.</p>
+</details>
+
+<details>
+<summary>¿Puedo cambiar de proveedor sin romper la web?</summary>
+<p>Sí. HTML/CSS/JS + <code>data.json</code> corre en cualquier hosting estático. Lo único a cuidar es el DNS si usamos dominio custom. Sin downtime si se hace con orden: se levanta el sitio en el nuevo hosting, se cambia el CNAME, se apaga el viejo.</p>
+</details>
+
+<details>
+<summary>¿Cloudflare Pages conecta con Codeberg igual que con GitHub?</summary>
+<p>No directamente. Cloudflare solo integra GitHub y GitLab. Dos caminos para usar Codeberg:</p>
+<ul class="tight">
+  <li><strong>Mirror automático</strong> Codeberg → GitHub y conectar Cloudflare al mirror. El cliente trabaja en Codeberg y no se entera.</li>
+  <li><strong>Deploy por wrangler</strong> desde un pipeline de Woodpecker CI en Codeberg. Más control, menos magia.</li>
+</ul>
+<p>El rendimiento del sitio final es idéntico en ambos casos — cambia solo la comodidad del pipeline de deploy.</p>
+</details>
+
+<details>
+<summary>¿Qué pasa con el SEO si cambio la cuenta de hosting?</summary>
+<p>Nada, siempre que mantengamos el dominio custom. Google indexa el dominio, no la cuenta de GitHub, Codeberg ni Cloudflare. Solo hay que cuidar que no queden URLs tipo <code>cuenta.github.io</code> enlazadas desde fuera.</p>
+</details>
+
+<details>
+<summary>¿Cómo se transfiere un proyecto de Cloudflare Pages entre cuentas?</summary>
+<p>No es una transferencia nativa como la de GitHub. La secuencia es:</p>
+<ol>
+  <li>El cliente crea el proyecto en su cuenta de Cloudflare apuntando al mismo repo.</li>
+  <li>Se desactiva el proyecto en la cuenta origen.</li>
+  <li>Si el dominio custom está en Cloudflare, moverlo entre cuentas es un paso interno sin propagación DNS. Si está fuera, se cambia el CNAME.</li>
+</ol>
+<p>Importante: la transferencia del repo en GitHub (o Codeberg) es un paso aparte y sí tiene botón nativo.</p>
+</details>
+
+<details>
+<summary>¿Y si el cliente prefiere que lo mantengamos nosotros?</summary>
+<p>Se ofrece el tier premium. Precio alto a propósito: queremos que el tier estándar (cliente mantiene) siga siendo la opción atractiva y que solo vayan al premium quienes de verdad no quieren gestionarlo.</p>
+</details>
+
+<details>
+<summary>¿Por qué no Netlify o Vercel?</summary>
+<p>Netlify tiene formularios nativos muy cómodos y estuvo bien años. Desde que EQT (private equity) tomó mayoría en 2024 recortaron el free tier — señal de hacia dónde va. Vercel es caro y conocido por facturas-sorpresa cuando un sitio escala sin avisar; además empuja vendor lock vía Next.js. Cloudflare cubre lo que nos importa (funciones + bandwidth + base de datos) gratis y sin esas pegas.</p>
+</details>
+
+<details>
+<summary>¿Puedo confiar en que Cloudflare seguirá gratis?</summary>
+<p>Nadie lo garantiza. Lo que sí es cierto: Cloudflare vive de B2B, no de monetizar al usuario del tier gratis. El riesgo de recorte es menor que en Netlify o Vercel. Si pasara, el código es portable y se migra: a otro hosting estático para el tier 1-2, a un VPS propio con el backend Node/Express para el tier 3 (volvemos al modelo Render + estático).</p>
+</details>
+
+<details>
+<summary>¿Qué herramientas usa el cliente para mantener su web?</summary>
+<p>VSCode (o cualquier editor) para editar <code>data.json</code>, y el cliente de git que prefiera — VSCode trae uno integrado, GitHub Desktop también. Nada más. No hay panel web, no hay login de administrador. Si sabe editar JSON y hacer commit, sabe mantener su web.</p>
+</details>
+
+<details>
+<summary>¿Y si Codeberg desaparece algún día?</summary>
+<p>Es una asociación sin ánimo de lucro pequeña, el riesgo existe. Forgejo (el software que usa Codeberg) es libre y los repos se exportan completos, así que en caso extremo se autohospeda en un VPS o se mueve a otra instancia Forgejo. El contenido de la web no se pierde porque vive en el repo.</p>
+</details>
+
+<details>
+<summary>¿Dónde encaja GitLab?</summary>
+<p>Es el intermedio cuando Codeberg es demasiada fricción y GitHub es demasiado Microsoft. Cloudflare Pages lo soporta nativo — el flow VSCode → push → Pages no cambia. Tiene edición open core (CE) self-hostable, sede US pero empresa pública y cotizada con gobernanza menos opaca que Microsoft. Útil para clientes que quieren salir del ecosistema Microsoft sin meterse en el pipeline manual de Codeberg (mirror o Woodpecker).</p>
+<p>No sustituye a Codeberg como ideal ético, pero es una opción válida cuando Codeberg no encaja por razones prácticas.</p>
+</details>
+
+<details>
+<summary>¿Qué hacemos con dependencias externas tipo Formsubmit?</summary>
+<p>Formsubmit (y otros servicios gratis sin SLA) funcionan mientras funcionan. No hay equipo detrás, no hay garantías, pueden desaparecer o cambiar condiciones. La política es: no son urgentes de migrar, pero <strong>cada vez que tocamos un proyecto que las use, aprovechamos para cortar la dependencia</strong>. En el caso concreto de Formsubmit, se sustituye por un Worker propio que reenvía el email con Resend o Mailgun. Es una hora de trabajo y deja el proyecto autónomo.</p>
+</details>
+
+<details>
+<summary>¿Cómo hacemos backup de un tier 3 (D1, R2)?</summary>
+<p>Cron Worker semanal que exporta la D1 con <code>wrangler d1 export</code> y sincroniza el bucket R2 a un repo git. La idea no es recuperar de un borrado accidental (eso lo cubren los snapshots de Cloudflare), sino estar protegidos contra <strong>cierre de cuenta</strong>: si Cloudflare banea la cuenta del cliente por cualquier razón, el estado de su tienda está replicado fuera y se puede levantar en otro sitio. Aplica cuando la web guarda datos propios del cliente (pedidos, stock, subidas).</p>
+</details>
+
+<details>
+<summary>¿Cliente pide heatmaps o grabaciones de sesión?</summary>
+<p>PostHog. Free tier cubre webs pequeñas sin pagar. Si el volumen crece o el cliente pide soberanía, se self-hostea en Hetzner. Microsoft Clarity es más cómodo y gratis pero es Microsoft grabando al visitante — se descarta. Para preguntas más simples ("¿cuánta gente entra?") no se monta PostHog: se queda en Cloudflare Web Analytics.</p>
+</details>
+
+<details>
+<summary>Tier 3 al entregar: ¿se transfiere el repo como en tier 1 y 2?</summary>
+<p>Pregunta abierta, se decide por proyecto. Un ecommerce lleva secretos (Stripe, webhooks, base de datos de pedidos) y lógica donde un <code>git push</code> despistado puede romper cobros. Hay dos caminos y ambos son defendibles:</p>
+<ul class="tight">
+  <li><strong>Transferencia (coherente con el resto del manifiesto):</strong> el cliente se queda el repo, asesoramos sobre gestión de secretos y permisos de Cloudflare. Misma filosofía que tier 1-2: su web es suya.</li>
+  <li><strong>Cross-account deploy:</strong> el cliente paga su cuenta de Cloudflare pero el repo sigue en nuestra cuenta de git. GitHub Action hace <code>wrangler deploy</code> contra el <code>account_id</code> del cliente con un API token que él genera. El cliente ve su web, ve su factura, no ve el código. Nosotros mantenemos el control sobre los secretos y la lógica de pagos.</li>
+</ul>
+<p>Sin regla general. La pregunta práctica: ¿este cliente concreto sabe gestionar secretos y no va a pedirnos cada dos semanas que toquemos el backend? Si sí, transferir. Si no, cross-account y cobrar mantenimiento.</p>
+</details>
+</section>
+
+<footer>
+<p>Última actualización: 23 de abril de 2026.</p>
+<p>Este documento evoluciona. Si cambia el stack o el modelo de trabajo, se actualiza aquí.</p>
+</footer>
+
+</main>
+</body>
+</html>
